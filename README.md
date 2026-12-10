@@ -1,6 +1,6 @@
-# JSON Make Pretty
+# Development Tools
 
-A Vite-powered React project that packages a JSON formatter as a web component.
+A Vite-powered React project that packages developer tools as web components: a JSON formatter (`<json-formatter>`) and a diff checker (`<diff-checker>`). Both ship in the same bundle (`development-tools.esm.js`).
 
 ## Features
 
@@ -9,6 +9,22 @@ A Vite-powered React project that packages a JSON formatter as a web component.
 - Uses Monaco Editor for JSON editing support
 - **Air-Gapped Operation:** Operates completely offline with zero dependency on external assets or CDNs.
 - **Dynamic JSON Path Tracking:** Automatically computes the precise JSON/JavaScript object query path underneath the active cursor.
+
+## Diff Checker (`<diff-checker>`)
+
+- Side-by-side or inline comparison powered by Monaco's `DiffEditor` (both sides editable)
+- JSON or plain-text mode, with a **Format** button that prettifies both sides before comparing
+- Ignore-whitespace toggle, swap sides, previous/next difference navigation
+- Import a file into either side, copy the Modified side, clear both
+- Live stats (lines added / removed / number of changes)
+- Shares the same air-gapped Monaco setup and Shadow DOM style injection (`createSafeWrapper.jsx`) as the JSON formatter
+
+Usage:
+
+```html
+<diff-checker></diff-checker>
+<script type="module" src="./development-tools.esm.js"></script>
+```
 
 ## Technical Details & Architecture
 
